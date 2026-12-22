@@ -1,5 +1,12 @@
 # AutoOpenings changelog
 
+## 0.2.2
+
+- **Unjoin elements when required** now resolves every Revit error that reads "Can't keep elements joined", not only one of them. When Revit offers no **Unjoin Elements** for the error, the add-in does it itself, **Unjoin Geometry** for elements joined with **Join Geometry** or **Disallow Join** at the shared end of two walls joined end to end, and cuts the opening in the same undo step. Beams crossing where two walls meet were **Failed** with the option on; they are cut now.
+- When unjoining does not help, the **Failed** row says to unjoin by hand (**Unjoin Geometry**, or **Disallow Join** at the wall end) instead of pointing to the setting.
+- Result notes use Revit's terms: "Geometry unjoined from …" or "Wall join disallowed at the end shared with …". The **Joined geometry** tooltip is shorter.
+- The installer ZIP now holds `Install.cmd`, `Readme.pdf` and a `Components` folder, as bimED does. `Install.cmd` installs only DLLs that match `Components/SHA256SUMS.txt`.
+
 ## 0.2.1
 
 - Improved opening measurements for inclined beams by retrying with simplified geometry when Revit cannot calculate the exact intersection.
