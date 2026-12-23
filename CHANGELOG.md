@@ -2,9 +2,14 @@
 
 ## 0.2.2
 
-- **Unjoin elements when required** now resolves every Revit error that reads "Can't keep elements joined", not only one of them. When Revit offers no **Unjoin Elements** for the error, the add-in does it itself, **Unjoin Geometry** for elements joined with **Join Geometry** or **Disallow Join** at the shared end of two walls joined end to end, and cuts the opening in the same undo step. Beams crossing where two walls meet were **Failed** with the option on; they are cut now.
+Updated on 23 December 2026. The first 0.2.2 build, of 22 December, left the end of a wall standing in openings at T joints, crosses and where three walls end at one point. Install this build over it.
+
+- **Unjoin elements when required** now resolves every Revit error that reads "Can't keep elements joined", not only one of them. When Revit offers no **Unjoin Elements** for the error, the add-in does it itself, **Unjoin Geometry** for elements joined with **Join Geometry** or **Disallow Join** at the shared end of walls joined at their ends, and cuts the opening in the same undo step. Beams crossing where two walls meet were **Failed** with the option on; they are cut now.
+- At a T, a cross, or where three or more walls end at one point, **Disallow Join** ends every wall at the joint square at the end of its location line, so the end of a wall that stopped at the other walls' face reaches into the opening. That part is cut too, in the same undo step, and its row says "Includes this wall's part inside the opening in …, at their joint." A wall modelled into another wall is handled the same way.
+- At a corner, disallowing the join would leave the outside corner open. The walls stay joined and the row is **Failed**: "Not cut: unjoining these walls would leave a gap at their joint, as at a corner."
+- Walls whose shape changed when they were unjoined are measured again in the same run. An opening at the end of such a wall is refitted to the new end, and its row says "Refitted: …".
 - When unjoining does not help, the **Failed** row says to unjoin by hand (**Unjoin Geometry**, or **Disallow Join** at the wall end) instead of pointing to the setting.
-- Result notes use Revit's terms: "Geometry unjoined from …" or "Wall join disallowed at the end shared with …". The **Joined geometry** tooltip is shorter.
+- Result notes use Revit's terms: "Geometry unjoined from …" or "Wall end unjoined from … (Disallow Join)". The **Joined geometry** tooltip is shorter.
 - The installer ZIP now holds `Install.cmd`, `Readme.pdf` and a `Components` folder. `Install.cmd` installs only DLLs that match `Components/SHA256SUMS.txt`.
 
 ## 0.2.1
